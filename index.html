@@ -85,11 +85,11 @@ let quotes=[];
 let lastQuoteIndex=-1;
 async function loadQuotes(){
  try{
-  const response=await fetch('./quotes.json');
+  const response=await fetch('./quotes.json?v=20261219-5000', {cache:'no-store'});
   if(!response.ok)throw new Error('Quote file unavailable');
   const data=await response.json();
   quotes=Array.isArray(data)?data.filter(q=>typeof q==='string'&&q.trim()):[];
-  document.getElementById('status').textContent=quotes.length+' quotes loaded';
+  document.getElementById('status').textContent=quotes.length.toLocaleString()+' quotes loaded';
  }catch(error){
   document.getElementById('status').textContent='Could not load quotes.json';
  }
