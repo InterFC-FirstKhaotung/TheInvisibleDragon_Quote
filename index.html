@@ -85,7 +85,7 @@ let quotes=[];
 let lastQuoteIndex=-1;
 async function loadQuotes(){
  try{
-  const response=await fetch('./quotes.json?v=20261219-5000', {cache:'no-store'});
+  const response=await fetch('./quotes-5000.json?v=5000', {cache:'no-store'});
   if(!response.ok)throw new Error('Quote file unavailable');
   const data=await response.json();
   quotes=Array.isArray(data)?data.filter(q=>typeof q==='string'&&q.trim()):[];
