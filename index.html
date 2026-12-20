@@ -240,108 +240,302 @@ footer {
   Fan Made • Made with Love 🧡🤍
 </footer>
 
-<script>
-const quotes = [
-  {category:"love", text:"No matter how far the journey takes us, my heart will always find its way back to you."},
-  {category:"love", text:"Some connections are written in the stars and cherished forever."},
-  {category:"love", text:"You will always be a beautiful part of my story."},
-  {category:"support", text:"Keep shining. Your hard work deserves to be seen."},
-  {category:"support", text:"May every step forward bring you closer to your dreams."},
-  {category:"support", text:"We will keep cheering for you, today and always."},
-  {category:"friendship", text:"Side by side, every journey becomes more beautiful."},
-  {category:"friendship", text:"Two hearts, one beautiful journey, endless memories."},
-  {category:"happiness", text:"Your smile makes even the ordinary days brighter."},
-  {category:"happiness", text:"May happiness find you wherever life takes you."},
-  {category:"series", text:"Every story you bring to life leaves a special memory."},
-  {category:"series", text:"Your talent deserves to shine on every screen."}
+
+const defaultQuotes = [
+  {category:"love",text:"No matter how far the journey takes us, my heart will always find its way back to you."},
+  {category:"love",text:"Some connections are written in the stars and cherished forever."},
+  {category:"love",text:"You will always be a beautiful part of my story."},
+  {category:"support",text:"Keep shining. Your hard work deserves to be seen."},
+  {category:"support",text:"May every step forward bring you closer to your dreams."},
+  {category:"support",text:"We will keep cheering for you, today and always."},
+  {category:"friendship",text:"Side by side, every journey becomes more beautiful."},
+  {category:"friendship",text:"Two hearts, one beautiful journey, endless memories."},
+  {category:"happiness",text:"Your smile makes even the ordinary days brighter."},
+  {category:"happiness",text:"May happiness find you wherever life takes you."},
+  {category:"series",text:"Every story you bring to life leaves a special memory."},
+  {category:"series",text:"Your talent deserves to shine on every screen."}
 ];
 
+let quotes = defaultQuotes.map((q,i)=>({
+  ...q,id:"default-"+i
+}));
+
+try {
+  const savedQuotes = JSON.parse(
+    localStorage.getItem("fk_custom_quotes") || "[]"
+  );
+  if(Array.isArray(savedQuotes)) {
+    quotes.push(...savedQuotes);
+  }
+} catch(e) {}
+
+let favorites = [];
+try {
+  favorites = JSON.parse(
+    localStorage.getItem("fk_favorites") || "[]"
+  );
+  if(!Array.isArray(favorites)) favorites=[];
+} catch(e) {
+  favorites=[];
+}
+
 let currentQuote = "";
-let lastQuoteIndex = -1;
+let lastQuote = "";
+let favoriteMode = false;
 
 function randomQuote() {
   const category = document.getElementById("category").value;
+
   const available = quotes.filter(q =>
     category === "all" || q.category === category
   );
 
-  let index;
-  do {
-    index = Math.floor(Math.random() * available.length);
-  } while (available.length > 1 &&
-           available[index].text === currentQuote);
-
-  currentQuote = available[index].text;
-  document.getElementById("quote").textContent = currentQuote;
-}
-
-function useQuote() {
-  if (!currentQuote) randomQuote();
-  document.getElementById("message").value = currentQuote;
-}
-
-function getTags() {
-  const selected = [...document.querySelectorAll(
-    '.tags input:checked'
-  )].map(input => input.value);
-
-  const custom = document.getElementById("customTag").value.trim();
-  if (custom) selected.push(custom);
-
-  return selected.join(" ");
-}
-
-function generatePost() {
-  const message = document.getElementById("message").value.trim();
-  const number = document.getElementById("number").value.trim();
-  const tags = getTags();
-
-  if (!message && !tags) {
-    alert("Please add a message or select a hashtag.");
+  if(!available.length) {
+    document.getElementById("quote").textContent =
+      "No quotes in this category yet.";
     return;
   }
 
-  let result = message;
+  let choices = available.filter(q => q.text !== lastQuote);
+  if(!choices.length) choices=available;
 
-  if (number) result += (result ? "\n\n" : "") + number;
-  if (tags) result += (result ? "\n\n" : "") + tags;
+  const selected=choices[
+    Math.floor(Math.random()*choices.length)
+  ];
 
-  document.getElementById("output").textContent = result;
+  currentQuote=selected.text;
+  lastQuote=currentQuote;
+
+  document.getElementById("quote").textContent=currentQuote;
+}
+
+function useQuote() {
+  if(!currentQuote) randomQuote();
+  document.getElementById("message").value=currentQuote;
 }
 
 async function copyText(text) {
   try {
     await navigator.clipboard.writeText(text);
     alert("Copied successfully!");
-  } catch (error) {
-    alert("Please select and copy the text manually.");
+  } catch(e) {
+    alert("Copy unavailable. Please copy manually.");
   }
 }
 
 function copyQuote() {
-  if (currentQuote) copyText(currentQuote);
+  if(currentQuote) copyText(currentQuote);
+}
+
+function getTags() {
+  const selected=[
+    ...document.querySelectorAll('.tags input:checked')
+  ].map(input=>input.value);
+
+  const custom=document.getElementById("customTag").value.trim();
+
+  if(custom) selected.push(custom);
+  return selected.join(" ");
+}
+
+function generatePost() {
+  const message=document.getElementById("message").value.trim();
+  const number=document.getElementById("number").value.trim();
+  const tags=getTags();
+
+  if(!message && !tags) {
+    alert("Please add a message or select a hashtag.");
+    return;
+  }
+
+  let result=message;
+  if(number) result+=(result?"\n\n":"")+number;
+  if(tags) result+=(result?"\n\n":"")+tags;
+
+  document.getElementById("output").textContent=result;
 }
 
 function copyPost() {
-  const text = document.getElementById("output").textContent;
-  if (text !== "Your generated post will appear here.")
+  const text=document.getElementById("output").textContent;
+  if(text!=="Your generated post will appear here.")
     copyText(text);
 }
 
 function postToX() {
-  const text = document.getElementById("output").textContent;
-  if (text === "Your generated post will appear here.") {
+  const text=document.getElementById("output").textContent;
+
+  if(text==="Your generated post will appear here.") {
     alert("Generate your post first!");
     return;
   }
 
   window.open(
-    "https://twitter.com/intent/tweet?text=" +
+    "https://twitter.com/intent/tweet?text="+
     encodeURIComponent(text),
     "_blank"
   );
 }
+
+// QUOTE LIBRARY
+
+function updateQuoteCount() {
+  const counter=document.getElementById("quoteCount");
+  if(counter) {
+    counter.textContent=quotes.length+" quotes in your collection";
+  }
+}
+
+function createLibraryButton(label,action) {
+  const button=document.createElement("button");
+  button.className="secondary";
+  button.textContent=label;
+  button.addEventListener("click",action);
+  return button;
+}
+
+function displayLibrary() {
+  const container=document.getElementById("libraryList");
+  if(!container) return;
+
+  const search=document.getElementById("searchQuotes")
+    .value.toLowerCase().trim();
+
+  const category=document.getElementById("libraryCategory").value;
+
+  let results=quotes.filter(q=>{
+    const matchesCategory=
+      category==="all" || q.category===category;
+
+    const matchesSearch=q.text.toLowerCase().includes(search);
+
+    const matchesFavorite=
+      !favoriteMode || favorites.includes(q.id);
+
+    return matchesCategory && matchesSearch && matchesFavorite;
+  });
+
+  container.replaceChildren();
+
+  updateQuoteCount();
+
+  if(!results.length) {
+    const empty=document.createElement("p");
+    empty.textContent="No matching quotes found.";
+    container.appendChild(empty);
+    return;
+  }
+
+  const showing=document.createElement("p");
+  showing.textContent="Showing "+results.length+" quotes";
+  container.appendChild(showing);
+
+  results.forEach(q=>{
+    const card=document.createElement("div");
+    card.className="quote";
+    card.style.marginBottom="14px";
+
+    const content=document.createElement("p");
+    content.textContent=q.text;
+
+    const categoryLabel=document.createElement("small");
+    categoryLabel.textContent="Category: "+q.category;
+
+    const favoriteButton=createLibraryButton(
+      favorites.includes(q.id)?"♥ Favorited":"♡ Favorite",
+      ()=>{
+        toggleFavorite(q.id);
+      }
+    );
+
+    const copyButton=createLibraryButton(
+      "Copy Quote",
+      ()=>copyText(q.text)
+    );
+
+    const useButton=createLibraryButton(
+      "Use in Post",
+      ()=>{
+        document.getElementById("message").value=q.text;
+        document.getElementById("message").scrollIntoView({
+          behavior:"smooth"
+        });
+      }
+    );
+
+    card.append(content,categoryLabel,
+      document.createElement("br"),
+      favoriteButton,copyButton,useButton
+    );
+
+    container.appendChild(card);
+  });
+}
+
+function toggleFavorite(id) {
+  if(favorites.includes(id)) {
+    favorites=favorites.filter(x=>x!==id);
+  } else {
+    favorites.push(id);
+  }
+
+  localStorage.setItem("fk_favorites",JSON.stringify(favorites));
+  displayLibrary();
+}
+
+function showFavorites() {
+  favoriteMode=true;
+  displayLibrary();
+}
+
+function addNewQuote() {
+  const input=document.getElementById("newQuote");
+  const category=document.getElementById("newQuoteCategory");
+
+  const text=input.value.trim();
+
+  if(!text) {
+    alert("Please write a quote first.");
+    return;
+  }
+
+  const customQuotes=quotes.filter(q=>
+    q.id.startsWith("custom-")
+  );
+
+  const newQuote={
+    id:"custom-"+Date.now(),
+    text:text,
+    category:category.value
+  };
+
+  customQuotes.push(newQuote);
+
+  localStorage.setItem(
+    "fk_custom_quotes",
+    JSON.stringify(customQuotes)
+  );
+
+  quotes.push(newQuote);
+  input.value="";
+  favoriteMode=false;
+
+  document.getElementById("searchQuotes").value="";
+  document.getElementById("libraryCategory").value="all";
+
+  displayLibrary();
+  alert("Your quote has been saved!");
+}
+
+function showAllQuotes() {
+  favoriteMode=false;
+  displayLibrary();
+}
+
+document.addEventListener("DOMContentLoaded",()=>{
+  displayLibrary();
+});
 </script>
+
 
 </body>
 </html>
