@@ -20,6 +20,7 @@ label,.field-title{display:block;margin:0 0 8px;font-weight:700;font-size:14px}
 select,input[type=text]{width:100%;height:44px;border:1px solid #d8cccc;border-radius:6px;padding:0 12px;background:white;color:var(--ink);font-size:15px}
 input:focus,select:focus{outline:2px solid #d9a1a5;border-color:var(--red)}
 .hint{margin:6px 0 0;color:var(--muted);font-size:12px}
+.required-tag{display:inline-flex;align-items:center;min-height:38px;padding:0 13px;border:1px solid #d8b5b7;border-radius:6px;background:#f8eeee;color:var(--dark);font-weight:700;font-size:15px}
 .checks{display:flex;flex-wrap:wrap;gap:10px 16px}
 .checks label{display:flex;align-items:center;gap:7px;margin:0;font-weight:400}
 input[type=checkbox]{accent-color:var(--red)}
@@ -49,14 +50,9 @@ footer{text-align:center;margin:16px 0 0;color:#8b8181;font-size:12px}
 </header>
 <section class="panel" aria-label="Quick post generator">
 <div class="field">
-<label for="topic">Choose your topic</label>
-<select id="topic">
-<option value="#TheInvisibleDragon">#TheInvisibleDragon</option>
-<option value="#TheInvisibleDragonQ1">#TheInvisibleDragonQ1</option>
-<option value="#FirstKhaotung">#FirstKhaotung</option>
-<option value="#FirstKanaphan">#FirstKanaphan</option>
-<option value="#khaotungg">#khaotungg</option>
-</select>
+<span class="field-title">Required hashtag</span>
+<div class="required-tag">#TheInvisibleDragon</div>
+<p class="hint">This hashtag is automatically included in every generated post.</p>
 </div>
 <div class="field">
 <label for="extra">Add your number / text / symbol (max 10 characters)</label>
@@ -111,10 +107,10 @@ document.getElementById('generate').addEventListener('click',()=>{
  const output=document.getElementById('postText');
  const status=document.getElementById('status');
  if(index===null){status.textContent='No quotes available';output.value='The quote collection is not loaded yet. Add quotes to quotes.json.';return;}
- const topic=document.getElementById('topic').value;
+ const requiredTag='#TheInvisibleDragon';
  const extra=document.getElementById('extra').value.trim();
  const selected=[...document.querySelectorAll('.checks input:checked')].map(el=>el.value);
- const tags=[topic,...selected].filter((tag,i,all)=>all.findIndex(t=>t.toLowerCase()===tag.toLowerCase())===i);
+ const tags=[requiredTag,...selected].filter((tag,i,all)=>all.findIndex(t=>t.toLowerCase()===tag.toLowerCase())===i);
  output.value=[quotes[index],extra,tags.join(' ')].filter(Boolean).join('\n\n');
  status.textContent='Random quote '+(index+1)+' of '+quotes.length;
 });
