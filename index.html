@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FirstKhaotung Quick Post Studio</title>
+<style>
+:root {
+  --bg: #101010;
+  --panel: #1b1b1b;
+  --panel2: #242424;
+  --orange: #f29a45;
+  --text: #f5f5f5;
+  --muted: #aaa;
+  --border: #353535;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+header {
+  text-align: center;
+  padding: 35px 15px 25px;
+  background: linear-gradient(135deg,#171717,#302015);
+  border-bottom: 1px solid var(--border);
+}
+header h1 {
+  color: var(--orange);
+  margin: 0 0 8px;
+  font-size: clamp(23px,5vw,34px);
+}
+header p { color: var(--muted); margin: 0; }
+main {
+  max-width: 850px;
+  margin: 30px auto;
+  padding: 0 16px 40px;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 22px;
+  margin-bottom: 18px;
+}
+h2 {
+  color: var(--orange);
+  font-size: 18px;
+  margin-top: 0;
+}
+label {
+  display: block;
+  margin: 13px 0 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+select, textarea, input {
+  width: 100%;
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: white;
+  padding: 12px;
+  font-size: 15px;
+}
+textarea { resize: vertical; min-height: 85px; }
+button {
+  background: var(--orange);
+  color: #171717;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 17px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 8px 5px 0 0;
+}
+button:hover { opacity: .85; }
+button.secondary {
+  background: var(--panel2);
+  color: white;
+  border: 1px solid var(--border);
+}
+.quote {
+  font-size: 19px;
+  line-height: 1.7;
+  padding: 18px;
+  background: var(--panel2);
+  border-radius: 9px;
+  margin: 12px 0;
+}
+.tags {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+  gap: 10px;
+}
+.tags label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--text);
+}
+.tags input { width: auto; accent-color: var(--orange); }
+.output {
+  white-space: pre-wrap;
+  line-height: 1.7;
+  min-height: 110px;
+}
+footer {
+  text-align: center;
+  padding: 25px;
+  color: var(--muted);
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>FIRSTKHAOTUNG</h1>
+  <p>QUICK POST STUDIO</p>
+  <p>Quotes • Campaigns • Trending • Support</p>
+</header>
+
+<main>
+
+<section class="card">
+  <h2>01 / Quote Generator</h2>
+
+  <label for="category">Choose quote category</label>
+  <select id="category">
+    <option value="all">All Quotes</option>
+    <option value="love">Love & Romance</option>
+    <option value="support">Support & Encouragement</option>
+    <option value="friendship">Friendship & Togetherness</option>
+    <option value="happiness">Happiness & Smiles</option>
+    <option value="series">Series & Acting</option>
+  </select>
+
+  <div class="quote" id="quote">
+    Your next FirstKhaotung quote will appear here.
+  </div>
+
+  <button onclick="randomQuote()">Generate Quote</button>
+  <button class="secondary" onclick="useQuote()">Use This Quote</button>
+  <button class="secondary" onclick="copyQuote()">Copy Quote</button>
+</section>
+
+<section class="card">
+  <h2>02 / Quick Post Creator</h2>
+
+  <label for="message">Your message</label>
+  <textarea id="message" placeholder="Write your message or insert a generated quote..."></textarea>
+
+  <label>Choose your hashtags</label>
+  <div class="tags">
+    <label><input type="checkbox" value="#FirstKhaotung" checked> #FirstKhaotung</label>
+    <label><input type="checkbox" value="#FirstKanaphan"> #FirstKanaphan</label>
+    <label><input type="checkbox" value="#khaotungg"> #khaotungg</label>
+    <label><input type="checkbox" value="#CatForCash"> #CatForCash</label>
+    <label><input type="checkbox" value="#FoundMyHomeMV"> #FoundMyHomeMV</label>
+    <label><input type="checkbox" value="#TheInvisibleDragon"> #TheInvisibleDragon</label>
+  </div>
+
+  <label for="customTag">Additional hashtag</label>
+  <input id="customTag" placeholder="#YourCampaign">
+
+  <label for="number">Optional number</label>
+  <input id="number" maxlength="10" placeholder="Enter a number or milestone">
+
+  <button onclick="generatePost()">Generate Post</button>
+</section>
+
+<section class="card">
+  <h2>03 / Your Ready-to-Post X Message</h2>
+
+  <div class="quote output" id="output">
+    Your generated post will appear here.
+  </div>
+
+  <button onclick="copyPost()">Copy Post</button>
+  <button onclick="postToX()">Open X to Post</button>
+</section>
+
+</main>
+
+<footer>
+  FirstKhaotung Quick Post Studio<br>
+  Fan Made • Made with Love 🧡🤍
+</footer>
+
+<script>
+const quotes = [
+  {category:"love", text:"No matter how far the journey takes us, my heart will always find its way back to you."},
+  {category:"love", text:"Some connections are written in the stars and cherished forever."},
+  {category:"love", text:"You will always be a beautiful part of my story."},
+  {category:"support", text:"Keep shining. Your hard work deserves to be seen."},
+  {category:"support", text:"May every step forward bring you closer to your dreams."},
+  {category:"support", text:"We will keep cheering for you, today and always."},
+  {category:"friendship", text:"Side by side, every journey becomes more beautiful."},
+  {category:"friendship", text:"Two hearts, one beautiful journey, endless memories."},
+  {category:"happiness", text:"Your smile makes even the ordinary days brighter."},
+  {category:"happiness", text:"May happiness find you wherever life takes you."},
+  {category:"series", text:"Every story you bring to life leaves a special memory."},
+  {category:"series", text:"Your talent deserves to shine on every screen."}
+];
+
+let currentQuote = "";
+let lastQuoteIndex = -1;
+
+function randomQuote() {
+  const category = document.getElementById("category").value;
+  const available = quotes.filter(q =>
+    category === "all" || q.category === category
+  );
+
+  let index;
+  do {
+    index = Math.floor(Math.random() * available.length);
+  } while (available.length > 1 &&
+           available[index].text === currentQuote);
+
+  currentQuote = available[index].text;
+  document.getElementById("quote").textContent = currentQuote;
+}
+
+function useQuote() {
+  if (!currentQuote) randomQuote();
+  document.getElementById("message").value = currentQuote;
+}
+
+function getTags() {
+  const selected = [...document.querySelectorAll(
+    '.tags input:checked'
+  )].map(input => input.value);
+
+  const custom = document.getElementById("customTag").value.trim();
+  if (custom) selected.push(custom);
+
+  return selected.join(" ");
+}
+
+function generatePost() {
+  const message = document.getElementById("message").value.trim();
+  const number = document.getElementById("number").value.trim();
+  const tags = getTags();
+
+  if (!message && !tags) {
+    alert("Please add a message or select a hashtag.");
+    return;
+  }
+
+  let result = message;
+
+  if (number) result += (result ? "\n\n" : "") + number;
+  if (tags) result += (result ? "\n\n" : "") + tags;
+
+  document.getElementById("output").textContent = result;
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    alert("Copied successfully!");
+  } catch (error) {
+    alert("Please select and copy the text manually.");
+  }
+}
+
+function copyQuote() {
+  if (currentQuote) copyText(currentQuote);
+}
+
+function copyPost() {
+  const text = document.getElementById("output").textContent;
+  if (text !== "Your generated post will appear here.")
+    copyText(text);
+}
+
+function postToX() {
+  const text = document.getElementById("output").textContent;
+  if (text === "Your generated post will appear here.") {
+    alert("Generate your post first!");
+    return;
+  }
+
+  window.open(
+    "https://twitter.com/intent/tweet?text=" +
+    encodeURIComponent(text),
+    "_blank"
+  );
+}
+</script>
+
+</body>
+</html>
