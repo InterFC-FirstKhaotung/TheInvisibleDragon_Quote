@@ -49,9 +49,11 @@ footer{text-align:center;margin:16px 0 0;color:#8b8181;font-size:12px}
 <p class="subtitle">Quick Post Generator</p>
 </header>
 <section class="panel" aria-label="Quick post generator">
+ 
 <div class="field">
 <span class="field-title">Required hashtag</span>
-<div class="required-tag">#TheInvisibleDragon</div>
+<div class="required-tag">#TheInvisibleDragonEP1</div>
+ 
 <p class="hint">This hashtag is automatically included in every generated post.</p>
 </div>
 <div class="field">
@@ -107,7 +109,9 @@ document.getElementById('generate').addEventListener('click',()=>{
  const output=document.getElementById('postText');
  const status=document.getElementById('status');
  if(index===null){status.textContent='No quotes available';output.value='The quote collection is not loaded yet. Add quotes to quotes.json.';return;}
- const requiredTag='#TheInvisibleDragon';
+ 
+ const requiredTag='#TheInvisibleDragonEP1';
+ 
  const extra=document.getElementById('extra').value.trim();
  const selected=[...document.querySelectorAll('.checks input:checked')].map(el=>el.value);
  const tags=[requiredTag,...selected].filter((tag,i,all)=>all.findIndex(t=>t.toLowerCase()===tag.toLowerCase())===i);
