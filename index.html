@@ -148,10 +148,57 @@ footer {
   <button onclick="randomQuote()">Generate Quote</button>
   <button class="secondary" onclick="useQuote()">Use This Quote</button>
   <button class="secondary" onclick="copyQuote()">Copy Quote</button>
+
 </section>
 
 <section class="card">
-  <h2>02 / Quick Post Creator</h2>
+  <h2>02 / Quote Library</h2>
+
+  <p id="quoteCount">Loading quotes...</p>
+
+  <label for="searchQuotes">Search your quote collection</label>
+  <input id="searchQuotes" type="search"
+         placeholder="Search words, phrases or quotes..."
+         oninput="displayLibrary()">
+
+  <label for="libraryCategory">Filter by category</label>
+  <select id="libraryCategory" onchange="displayLibrary()">
+    <option value="all">All Categories</option>
+    <option value="love">Love & Romance</option>
+    <option value="support">Support & Encouragement</option>
+    <option value="friendship">Friendship & Togetherness</option>
+    <option value="happiness">Happiness & Smiles</option>
+    <option value="series">Series & Acting</option>
+  </select>
+
+  <div id="libraryList"></div>
+
+  <button class="secondary" onclick="showFavorites()">
+    ♥ My Favorites
+  </button>
+  <button class="secondary" onclick="displayLibrary()">
+    Show All Quotes
+  </button>
+
+  <label for="newQuote">Add your own quote</label>
+  <textarea id="newQuote"
+            placeholder="Write your own quote..."></textarea>
+
+  <label for="newQuoteCategory">Quote category</label>
+  <select id="newQuoteCategory">
+    <option value="love">Love & Romance</option>
+    <option value="support">Support & Encouragement</option>
+    <option value="friendship">Friendship</option>
+    <option value="happiness">Happiness</option>
+    <option value="series">Series & Acting</option>
+  </select>
+
+  <button onclick="addNewQuote()">Save My Quote</button>
+</section>
+
+<section class="card">
+  <h2>03 / Quick Post Creator</h2>
+
 
   <label for="message">Your message</label>
   <textarea id="message" placeholder="Write your message or insert a generated quote..."></textarea>
