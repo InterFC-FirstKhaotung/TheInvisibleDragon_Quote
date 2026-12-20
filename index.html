@@ -1,208 +1,135 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Invisible Dragon Quick Post</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#710f19">
+<title>The Invisible Dragon | Quick Post</title>
 <style>
-body {
-  font-family: Arial, sans-serif;
-  background: #fff;
-  color: #222;
-  max-width: 600px;
-  margin: 30px auto;
-  padding: 20px;
-}
-
-h1 {
-  font-size: 25px;
-  margin-bottom: 5px;
-}
-
-.subtitle {
-  color: #777;
-  margin-bottom: 30px;
-}
-
-h2 {
-  font-size: 17px;
-  margin-top: 25px;
-}
-
-select, input {
-  width: 100%;
-  padding: 12px;
-  margin-top: 8px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  font-size: 15px;
-  box-sizing: border-box;
-}
-
-.hashtag {
-  display: block;
-  margin: 12px 0;
-}
-
-.hashtag input {
-  width: auto;
-  margin-right: 8px;
-}
-
-button {
-  width: 100%;
-  padding: 13px;
-  margin-top: 25px;
-  background: #222;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-button:hover {
-  background: #444;
-}
-
-#resultBox {
-  display: none;
-  margin-top: 25px;
-  padding: 15px;
-  background: #f3f3f3;
-  border-radius: 5px;
-  white-space: pre-wrap;
-  line-height: 1.6;
-}
-
-#copyButton {
-  display: none;
-  background: #f29a45;
-  color: #222;
-}
-
-footer {
-  text-align: center;
-  margin-top: 35px;
-  color: #888;
-  font-size: 12px;
-}
+:root{--red:#8f1723;--dark:#5d0d16;--ink:#292323;--muted:#766d6d;--line:#e7dddd;--paper:#fffdfb;--soft:#f8f1ef}
+*{box-sizing:border-box}
+body{margin:0;padding:30px 16px;background:#f4eeeb;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+.wrap{width:min(600px,100%);margin:0 auto}
+header{text-align:center;margin:8px 0 24px}
+.dragon{font-size:30px}
+h1{margin:8px 0 5px;color:var(--dark);font-size:26px;letter-spacing:.04em}
+.subtitle{margin:0;color:var(--muted);font-size:14px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:22px;box-shadow:0 8px 24px #3b15100d}
+.field{margin-bottom:20px}
+label,.field-title{display:block;margin:0 0 8px;font-weight:700;font-size:14px}
+select,input[type=text]{width:100%;height:44px;border:1px solid #d8cccc;border-radius:6px;padding:0 12px;background:white;color:var(--ink);font-size:15px}
+input:focus,select:focus{outline:2px solid #d9a1a5;border-color:var(--red)}
+.hint{margin:6px 0 0;color:var(--muted);font-size:12px}
+.checks{display:flex;flex-wrap:wrap;gap:10px 16px}
+.checks label{display:flex;align-items:center;gap:7px;margin:0;font-weight:400}
+input[type=checkbox]{accent-color:var(--red)}
+button{border:0;border-radius:6px;min-height:44px;padding:0 18px;font-size:15px;font-weight:700;cursor:pointer}
+button:focus-visible{outline:3px solid #d9a1a5;outline-offset:2px}
+.generate{width:100%;color:white;background:var(--red)}
+.generate:hover{background:var(--dark)}
+.output{margin-top:22px;padding:15px;border:1px solid var(--line);border-radius:7px;background:var(--soft)}
+.output-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.output-head strong{font-size:14px}
+#status{color:var(--muted);font-size:12px}
+#postText{width:100%;min-height:145px;resize:vertical;padding:12px;border:1px solid #ded1ce;border-radius:6px;background:white;color:var(--ink);font:15px/1.55 Arial,sans-serif}
+.actions{display:flex;gap:10px;margin-top:12px}
+.actions button{flex:1}
+.copy{color:var(--dark);background:#f0dfe0}
+.post-x{color:white;background:#252222}
+footer{text-align:center;margin:16px 0 0;color:#8b8181;font-size:12px}
+@media(max-width:480px){body{padding:20px 12px}.panel{padding:17px}.actions{flex-direction:column}h1{font-size:23px}}
 </style>
 </head>
-
 <body>
-
-<h1>THE INVISIBLE DRAGON 🐉</h1>
-<p class="subtitle">Quick Post Tool • Fan Made</p>
-
-<h2>Choose your topic</h2>
-
+<main class="wrap">
+<header>
+<div class="dragon" aria-hidden="true">🐉</div>
+<h1>THE INVISIBLE DRAGON</h1>
+<p class="subtitle">Quick Post Generator</p>
+</header>
+<section class="panel" aria-label="Quick post generator">
+<div class="field">
+<label for="topic">Choose your topic</label>
 <select id="topic">
-  <option value="">Select</option>
-  <option value="#TheInvisibleDragon">The Invisible Dragon</option>
-  <option value="#TheInvisibleDragonQ1">The Invisible Dragon Q1</option>
-  <option value="#FirstKhaotung">FirstKhaotung</option>
-  <option value="#FirstKanaphan">First Kanaphan</option>
-  <option value="#khaotungg">Khaotung</option>
+<option value="#TheInvisibleDragon">#TheInvisibleDragon</option>
+<option value="#TheInvisibleDragonQ1">#TheInvisibleDragonQ1</option>
+<option value="#FirstKhaotung">#FirstKhaotung</option>
+<option value="#FirstKanaphan">#FirstKanaphan</option>
+<option value="#khaotungg">#khaotungg</option>
 </select>
-
-<h2>Add your number / text / symbol (required, max 10 characters)</h2>
-
-<input
-  type="text"
-  id="number"
-  maxlength="10"
-  placeholder="e.g. 2026 🐉"
->
-
-<h2>Additional hashtags</h2>
-<p>Please don't add too many.</p>
-
-<label class="hashtag">
-  <input type="checkbox" value="#TheInvisibleDragon" checked>
-  #TheInvisibleDragon
-</label>
-
-<label class="hashtag">
-  <input type="checkbox" value="#FirstKhaotung">
-  #FirstKhaotung
-</label>
-
-<label class="hashtag">
-  <input type="checkbox" value="#เฟิร์สข้าวตัง">
-  #เฟิร์สข้าวตัง
-</label>
-
-<label class="hashtag">
-  <input type="checkbox" value="#FirstKanaphan">
-  #FirstKanaphan
-</label>
-
-<label class="hashtag">
-  <input type="checkbox" value="#khaotungg">
-  #khaotungg
-</label>
-
-<button onclick="generatePost()">Generate</button>
-
-<div id="resultBox"></div>
-
-<button id="copyButton" onclick="copyPost()">Copy Post</button>
-
-<footer>
-  The Invisible Dragon Tool • Fan Made 🧡🤍
-</footer>
-
+</div>
+<div class="field">
+<label for="extra">Add your number / text / symbol (max 10 characters)</label>
+<input id="extra" type="text" maxlength="10" placeholder="e.g. 800K 🐉 (optional)">
+<p class="hint">This is optional. Add a milestone number or a short message.</p>
+</div>
+<div class="field">
+<span class="field-title">Additional hashtags</span>
+<div class="checks">
+<label><input type="checkbox" value="#FirstKhaotung" checked> #FirstKhaotung</label>
+<label><input type="checkbox" value="#เฟิร์สข้าวตัง"> #เฟิร์สข้าวตัง</label>
+<label><input type="checkbox" value="#FirstKanaphan"> #FirstKanaphan</label>
+<label><input type="checkbox" value="#khaotungg"> #khaotungg</label>
+</div>
+</div>
+<button class="generate" id="generate" type="button">Generate Post</button>
+<div class="output" aria-live="polite">
+<div class="output-head"><strong>Your post</strong><span id="status">Ready to generate</span></div>
+<textarea id="postText" placeholder="Your randomly generated post will appear here..." readonly></textarea>
+<div class="actions">
+<button class="copy" id="copy" type="button">Copy Post</button>
+<button class="post-x" id="postX" type="button">Quick Post to X</button>
+</div>
+</div>
+</section>
+<footer>Fan-made support tool for The Invisible Dragon 🐉</footer>
+</main>
 <script>
-
-function generatePost() {
-
-  const topic = document.getElementById("topic").value;
-  const number = document.getElementById("number").value.trim();
-
-  if (!topic) {
-    alert("Please choose your topic.");
-    return;
-  }
-
-  if (!number) {
-    alert("Please enter your number, text or symbol.");
-    return;
-  }
-
-  const hashtags = [
-    ...document.querySelectorAll(
-      '.hashtag input:checked'
-    )
-  ].map(item => item.value);
-
-  let uniqueTags = [...new Set([topic, ...hashtags])];
-
-  const result =
-    number + "\n\n" + uniqueTags.join(" ");
-
-  document.getElementById("resultBox").textContent = result;
-  document.getElementById("resultBox").style.display = "block";
-  document.getElementById("copyButton").style.display = "block";
-
+let quotes=[];
+let lastQuoteIndex=-1;
+async function loadQuotes(){
+ try{
+  const response=await fetch('./quotes.json');
+  if(!response.ok)throw new Error('Quote file unavailable');
+  const data=await response.json();
+  quotes=Array.isArray(data)?data.filter(q=>typeof q==='string'&&q.trim()):[];
+  document.getElementById('status').textContent=quotes.length+' quotes loaded';
+ }catch(error){
+  document.getElementById('status').textContent='Could not load quotes.json';
+ }
 }
-
-async function copyPost() {
-
-  const text = document.getElementById("resultBox").textContent;
-
-  try {
-    await navigator.clipboard.writeText(text);
-    alert("Copied successfully!");
-  } catch (error) {
-    alert("Please copy the post manually.");
-  }
-
+function chooseQuote(){
+ if(!quotes.length)return null;
+ if(quotes.length===1){lastQuoteIndex=0;return 0;}
+ let index;
+ do{index=Math.floor(Math.random()*quotes.length)}while(index===lastQuoteIndex);
+ lastQuoteIndex=index;
+ return index;
 }
-
+document.getElementById('generate').addEventListener('click',()=>{
+ const index=chooseQuote();
+ const output=document.getElementById('postText');
+ const status=document.getElementById('status');
+ if(index===null){status.textContent='No quotes available';output.value='The quote collection is not loaded yet. Add quotes to quotes.json.';return;}
+ const topic=document.getElementById('topic').value;
+ const extra=document.getElementById('extra').value.trim();
+ const selected=[...document.querySelectorAll('.checks input:checked')].map(el=>el.value);
+ const tags=[topic,...selected].filter((tag,i,all)=>all.findIndex(t=>t.toLowerCase()===tag.toLowerCase())===i);
+ output.value=[quotes[index],extra,tags.join(' ')].filter(Boolean).join('\n\n');
+ status.textContent='Random quote '+(index+1)+' of '+quotes.length;
+});
+document.getElementById('copy').addEventListener('click',async()=>{
+ const output=document.getElementById('postText');
+ if(!output.value){document.getElementById('status').textContent='Generate a post first';return;}
+ try{await navigator.clipboard.writeText(output.value);document.getElementById('status').textContent='Copied!';}
+ catch(error){output.select();document.execCommand('copy');document.getElementById('status').textContent='Copied — if needed, copy manually';}
+});
+document.getElementById('postX').addEventListener('click',()=>{
+ const text=document.getElementById('postText').value;
+ if(!text){document.getElementById('status').textContent='Generate a post first';return;}
+ window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(text),'_blank','noopener,noreferrer');
+});
+loadQuotes();
 </script>
-
 </body>
 </html>
